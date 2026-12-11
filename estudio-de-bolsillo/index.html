@@ -2,7 +2,7 @@
 <title>Estudio de Bolsillo (pruebas)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#0E0F12">
+<meta name="theme-color" content="#2A1B5E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -877,6 +877,157 @@ h2.h{font-size:19px; font-weight:700}
   button, .tpl, .hcard, .wheel .wc path, .tun-bar b{transition:none !important}
   .key.nope, .fxbadge, .btn.idea.flash, .play{animation:none !important}
 }
+
+/* ===================== Estilo Cristal =====================
+   Fondo en degradado violeta → azul → verde azulado, paneles de cristal (blanco translúcido con borde fino),
+   esquinas grandes y botones en píldora. Va encima de «Oscura minimal»: cambia sobre todo variables.
+   Rendimiento: sin desenfoque (backdrop-filter) salvo en la barra de pestañas de abajo, y ahí tampoco
+   en modo ligero (.ligero en <html> o <body>). Las sombras de las casillas son pequeñas y sin animar. */
+:root{
+  --grad:linear-gradient(160deg,#2A1B5E 0%,#14244F 45%,#0B3A4A 100%);
+  --bg:#1B2052;                       /* tono medio del degradado: campos, aros de las notas, lienzos */
+  --panel:rgba(255,255,255,.08); --raised:rgba(255,255,255,.10); --raised2:rgba(255,255,255,.14);
+  --line:rgba(255,255,255,.18); --gl-line:rgba(255,255,255,.18);
+  --fg:#FFFFFF; --dim:#C9CBE8; --ink:#2A1B5E; --acc:#7CF5E1; --go:#7CF5E1; --now:rgba(255,255,255,.9);
+  --opaque:rgba(20,24,60,.96);        /* menús, hojas y avisos que se ponen encima: casi opacos para leerse */
+  --main-grad:linear-gradient(135deg,#7CF5E1,#5AA8FF); --main-ink:#08223A;
+  --play-grad:linear-gradient(135deg,#FF8BD0,#8A7CFF);
+  --r-s:8px; --r-m:14px; --r-l:22px; --pill:999px;
+  /* pistas: familia pastel luminosa (se distinguen por tono y por claridad) */
+  --t-kick:#FF8BD0; --t-snare:#8A7CFF; --t-hat:#7CF5E1; --t-ohat:#FFD27A; --t-clap:#FF7F6B;
+  --t-smp:#FFB25C; --t-bass:#5AA8FF; --t-bass2:#4FE0A0; --t-lead:#C9A2FF; --t-pad:#B5F07A; --t-fx:#E4E6FF;
+  /* piano libre: filas de teclas negras y blancas (con .08/.10 de cristal casi no se distinguían) */
+  --pr-black:rgba(0,0,0,.22); --pr-white:rgba(255,255,255,.10);
+}
+/* fondo fijo: una capa detrás de todo (funciona en Safari del iPhone, que ignora background-attachment:fixed) */
+html{background:#14244F}
+body{background:transparent}
+body::after{content:""; position:fixed; inset:0; z-index:-1; background:var(--grad); pointer-events:none}
+body::before{background:#2A1B5E}    /* franja de la muesca del iPhone */
+option{background:#1E1F55; color:#fff}
+/* cabecera fija: el mismo degradado recortado a su zona (sin desenfoque), para que no se vea una franja */
+.top{background:linear-gradient(160deg,#2A1B5E 0%,#1B2154 100%); border-bottom-color:rgba(255,255,255,.12)}
+.seqsub{background:#1B2154}
+/* barra de Compases: losa de cristal casi opaca, redondeada. El fondo se alarga 8 px por los lados con una sombra
+   sin desenfoque (así los botones de dentro no cambian de tamaño) y un borde fino de cristal a 9 px */
+#seq-ritmo > .pagemap, #seq-notas > .pagemap{background:rgba(20,30,70,.96); border-top-color:transparent; border-radius:14px;
+  box-shadow:0 0 0 8px rgba(20,30,70,.96), 0 0 0 9px rgba(255,255,255,.14)}
+.home{background:var(--grad)}
+/* Play: degradado rosa → violeta, icono blanco */
+.play, .play.playing{background:var(--play-grad); border:0; box-shadow:0 8px 24px rgba(138,124,255,.55)}
+.play svg, .play.playing svg{fill:#fff}
+/* botón principal (Aleatorio, Guardar, Crear la canción…) */
+.btn.primary{background:var(--main-grad); color:var(--main-ink); border-color:transparent; font-weight:600}
+.btn.ready{background:var(--main-grad); color:var(--main-ink); border-color:transparent}
+.home-brand{color:var(--acc)}
+/* cristal: paneles, tarjetas y campos */
+.panel, .item, .tpl, .gd, .hcard, .fxcard, .empty, .clipst, .cp1{background:var(--panel)}
+/* línea de cristal: donde ya había borde (tarjeta de efecto, «vacío», cp1) se colorea; donde v123 no tenía borde
+   se dibuja con una sombra interior de 1 px, que no ocupa sitio (nada se mueve ni encoge) */
+.fxcard, .empty, .cp1{border-color:var(--gl-line)}
+.panel, .item, .tpl, .gd, .clipst{box-shadow:inset 0 0 0 1px var(--gl-line)}
+.hcard{box-shadow:inset 3px 0 0 var(--c), inset 0 0 0 1px var(--gl-line)}
+.panel, .item, .tpl, .gd, .hcard, .fxcard, .empty{border-radius:var(--r-l)}
+.hcard.main, .hcard[aria-expanded="true"]{background:rgba(255,255,255,.13)}
+.empty{border-style:dashed}
+.sec .sb>.panel{background:none; box-shadow:none}
+.item.open{box-shadow:inset 0 0 0 1px var(--go)}
+.clipst.full{box-shadow:none}
+.fxcard[aria-pressed="true"]{border-color:#fff; box-shadow:0 0 0 2px #fff inset}
+.name{background:rgba(255,255,255,.06); border:1px solid var(--gl-line)}
+select{background-color:rgba(255,255,255,.08); border:1px solid var(--gl-line); border-radius:var(--pill)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9CBE8' stroke-width='2'/%3E%3C/svg%3E")}
+/* botones y chips en píldora */
+.btn, .btn.small, .tog, .seg, .cat, .modebtn, .pbtn, .hbtn, .mute, .fxb, .dice, .fxbadge, .toast .tundo{border-radius:var(--pill)}
+.seg-b{border-radius:var(--pill)}
+.btn{background:rgba(255,255,255,.10); border-color:var(--gl-line)}
+.btn[aria-pressed="true"], .tog[aria-pressed="true"], .frzbtn[aria-pressed="true"]{background:#fff; color:var(--ink); border-color:#fff}
+.tog{border-color:var(--gl-line)}
+.hbtn{background:rgba(255,255,255,.08); border-color:var(--gl-line)}
+.modebtn{background:rgba(255,255,255,.08); border-color:var(--gl-line)}
+.modebtn[aria-pressed="true"]{background:rgba(255,255,255,.22); border-color:#fff}
+.seg{background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px var(--gl-line)}
+.seg-b[aria-pressed="true"], .scopesw .seg-b[aria-pressed="true"]{background:rgba(255,255,255,.22); color:#fff; box-shadow:none}
+.seqsub .seg-b[aria-pressed="true"]{background:#fff; color:var(--ink)}
+/* selectores de varias filas (Sonidos, Sinte, sonidos preparados): esquinas de panel, no píldora */
+.seg.grid3, .seg.grid4, .seg.pwrap, .seg.iconseg{border-radius:var(--r-l)}
+.seg.grid3 .seg-b, .seg.grid4 .seg-b, .seg.iconseg .seg-b{border-radius:16px}
+/* A–H: píldoras; la elegida en blanco */
+.chip, .chip[aria-pressed="true"]{border-radius:var(--pill)}
+.chip{background:rgba(255,255,255,.08); color:var(--dim)}
+.chip[aria-pressed="true"]{background:#fff; color:var(--ink)}
+.pbtn{background:rgba(255,255,255,.08)}
+.pbtn[aria-pressed="true"]{background:#fff; color:var(--ink)}
+.cat{border-color:var(--gl-line)}
+.cat[aria-pressed="true"]{background:#fff; border-color:#fff; color:var(--ink)}
+.snd{background:rgba(255,255,255,.10); border-color:var(--gl-line)}
+.snd[aria-pressed="true"]{background:rgba(255,255,255,.22); border-color:transparent; box-shadow:inset 0 0 0 1.5px #fff}
+.slot{background:rgba(255,255,255,.08)}
+.slot.playing{background:var(--go); color:var(--main-ink)}
+.pm-seg{background:rgba(255,255,255,.08)}
+.pm-seg[data-cur]{background:#fff}
+.pm-seg[data-cur] b{color:var(--ink)}
+.pm-dots i{background:rgba(255,255,255,.2)}
+.pm-dots i.off{background:transparent}
+.pm-dots i.on{background:var(--c)}
+.modebar{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.5)}
+.lane{background:rgba(255,255,255,.06)}
+.ac{background:rgba(255,255,255,.07)}
+.ac:nth-child(4n+1){background:rgba(255,255,255,.12)}
+.xy{background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 12.5% 100%,
+    rgba(255,255,255,.06)}
+/* menús, hojas y avisos que se superponen: casi opacos */
+.clrmenu, .rowmenu, .sheet{background:var(--opaque); border:1px solid rgba(255,255,255,.18); box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.clrmenu, .rowmenu{border-radius:var(--r-l)}
+.sheet{border-bottom:0; border-radius:var(--r-l) var(--r-l) 0 0}
+.sheet-head, .gd[open] summary{border-bottom-color:rgba(255,255,255,.12)}
+.sheet-head .grip{background:rgba(255,255,255,.35)}
+.sheet-bg{background:rgba(6,8,28,.6)}
+.toast{background:var(--opaque); color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:18px; box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.toast .tundo{background:#fff; color:var(--ink)}
+.tipbub{background:#fff; color:var(--ink); border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tipbub::before{background:#fff}
+.tipbub .btn{background:var(--ink); color:#fff; border-color:var(--ink)}
+.pastebar{background:#fff; color:var(--ink); border-radius:var(--pill); box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.pastebar .btn{background:var(--ink); color:#fff; border-color:var(--ink)}
+.gmute{background:rgba(255,127,107,.16)}
+/* barra de pestañas: la única con desenfoque */
+.tabs{background:rgba(10,12,40,.55); border-top:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .tabs{background:rgba(10,12,40,.92)} }
+.ligero .tabs{background:rgba(10,12,40,.92); -webkit-backdrop-filter:none; backdrop-filter:none}
+.tab[aria-selected="true"]{color:#7CF5E1; box-shadow:inset 0 2px 0 #7CF5E1}
+.tab.dirty::after{background:#7CF5E1}
+/* cuadrícula: casillas de cristal; la primera de cada 4, más marcada. Bordes más claros que en la muestra (.12/.2)
+   para que la casilla vacía se distinga del fondo al menos tanto como en v123 */
+.st{border-radius:var(--r-s); background:rgba(255,255,255,.07)}
+.st.beat:not(.on){background:rgba(255,255,255,.12)}
+.st:not(.on):not(.tail), .st.now:not(.on):not(.tail){box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+.st.beat:not(.on):not(.tail), .st.beat.now:not(.on):not(.tail){box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}
+.rrow.tonic .st:not(.on){background:rgba(255,255,255,.11)}
+.rrow.tonic .st.beat:not(.on){background:rgba(255,255,255,.16)}
+.roll .rrow.tonic .st.tail:not(.on), .roll .rrow .st.tail.beat:not(.on){background:var(--c)}
+/* encendida: color de la pista y una sombra corta de su color (especificidad 0: las marcas de eco, brillo, etc. mandan) */
+:where(.st.on){box-shadow:0 4px 14px color-mix(in srgb, var(--c) 53%, transparent)}
+:where(.roll .st.on){box-shadow:0 2px 6px color-mix(in srgb, var(--c) 45%, transparent)}   /* Notas: muchas más filas, sombra más pequeña */
+/* paso que suena: marco blanco por fuera */
+.st.now{outline:2px solid var(--now); outline-offset:1px}
+.st.on.now{background:var(--c); box-shadow:0 4px 14px color-mix(in srgb, var(--c) 53%, transparent); filter:none}
+.roll .st.on.now{box-shadow:0 2px 6px color-mix(in srgb, var(--c) 45%, transparent)}
+.st.sel{outline:2px dashed #fff; outline-offset:1px}   /* elegida: discontinua (la que suena, continua). Va después de .st.now: si es las dos, se ve la elegida */
+.pm-head{background:#fff}
+/* deslizadores */
+input[type=range]::-webkit-slider-runnable-track{background:rgba(255,255,255,.22)}
+input[type=range]::-moz-range-track{background:rgba(255,255,255,.22)}
+input[type=range]::-webkit-slider-thumb{border-color:#1B2052; box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+input[type=range]::-moz-range-thumb{border-color:#1B2052; box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.qbar .qtrack{background:rgba(255,255,255,.14) repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), rgba(10,12,40,.6) calc(20% - 2px) 20%)}
+.qbar.bi .qtrack{background:rgba(255,255,255,.14)}
+.qbar .qfill{background:var(--main-grad)}
+canvas.spec, canvas.smpw, .tun-bar, .meter{background:rgba(255,255,255,.08)}
+.prwrap{background:rgba(255,255,255,.04); border-color:var(--gl-line)}
+canvas.tl{border-color:var(--gl-line)}
 </style>
 
 <header class="top" id="top">
@@ -9723,7 +9874,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   });
   var KEY = "ebolsillo.errlog";
   var MAX = 40;
-  var BUILD = true ? "2026-12-10 19:45" : "dev";
+  var BUILD = true ? "2026-12-11 00:27" : "dev";
   var ERR = { list: [], onNew: [], warned: false, ctx: () => ({}) };
   try {
     ERR.list = JSON.parse(localStorage.getItem(KEY)) || [];
@@ -13869,7 +14020,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const p = P(), L = p.len, bt = beatSt(p);
       cw = (W2 - PR.gut) / 16;
-      const line = col("--line"), raised = col("--raised"), panel2 = col("--panel"), fg = col("--fg"), dim = col("--dim"), nc = col("--t-lead");
+      const line = col("--line"), raised = col("--pr-white"), panel2 = col("--pr-black"), fg = col("--fg"), dim = col("--dim"), nc = col("--t-lead");
       g.clearRect(0, 0, W2, H);
       const pcs = PREFS.lock ? scalePcs(state, p) : null;
       for (let r = 0; r < PR.rows; r++) {
@@ -18308,8 +18459,15 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       AU.analyser.getByteFrequencyData(AU.fbuf);
       data = AU.fbuf;
     }
+    if (!UI.vizGrad || UI.vizGradW !== w) {
+      const gr = g.createLinearGradient(0, 0, w, 0);
+      gr.addColorStop(0, "#FF8BD0");
+      gr.addColorStop(0.5, "#8A7CFF");
+      gr.addColorStop(1, "#7CF5E1");
+      UI.vizGrad = gr;
+      UI.vizGradW = w;
+    }
     const vs = new Array(bars).fill(0);
-    let pk = -1;
     for (let i = 0; i < bars; i++) {
       let m = 0;
       if (data) {
@@ -18317,13 +18475,14 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
         for (let k = a; k < b; k++) if (data[k] > m) m = data[k];
       }
       vs[i] = m / 255;
-      if (vs[i] > 0.03 && (pk < 0 || vs[i] > vs[pk])) pk = i;
     }
+    g.fillStyle = UI.vizGrad;
     for (let i = 0; i < bars; i++) {
       const v = vs[i], bh = Math.max(2, v * hh);
-      g.fillStyle = i === pk ? UI.vizColors[Math.floor(i / bars * UI.vizColors.length)] : v > 0.03 ? "rgba(236, 237, 239, .35)" : UI.lineColor;
+      g.globalAlpha = v > 0.03 ? 1 : 0.3;
       g.fillRect(i * (bw + gap), hh - bh, bw, bh);
     }
+    g.globalAlpha = 1;
   }
   function frame() {
     try {
@@ -19592,9 +19751,6 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       fillStyle(state, "hiphop", 0);
       markBaseline();
     }
-    const cs = getComputedStyle(document.documentElement);
-    UI.vizColors = ["--t-kick", "--t-snare", "--t-hat", "--t-ohat", "--t-clap", "--t-bass", "--t-lead"].map((n) => cs.getPropertyValue(n).trim());
-    UI.lineColor = cs.getPropertyValue("--line").trim();
     UI.viz = $("#viz");
     UI.rmq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     const main = $("#main"), tabs = $("#tabs");

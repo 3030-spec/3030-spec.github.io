@@ -6,7 +6,7 @@
    - Peticiones con Range, que no son GET o de otra web: no se tocan.
    - No toca las canciones (IndexedDB ni localStorage).
    - No se activa sola: la app avisa y, al tocar «Actualizar», manda 'skipWaiting'. */
-const VERSION = 'b1d32c422541';
+const VERSION = '7259a25bfb29';
 const APP = 'ebolsillo-app-', APP_CACHE = APP + VERSION, SND_CACHE = 'ebolsillo-snd';
 /* se guarda solo index.html (estudio-de-bolsillo.html es idéntico: no se guarda dos veces, se sirve index.html si no hay red) */
 const APP_FILES = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
